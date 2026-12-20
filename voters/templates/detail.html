@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Polling App</title>
+</head>
+<body>
+    <h1> Welcome to Polling App</h1>
+    <p> This is our polling website</p>
+
+    {% if question %}
+     <p>
+        question is: {{question.question_text}} <br>
+         <br>
+        you want see the results of this question, click <a href="{% url 'results' question.id %}"> here</a>
+     </p>   
+    
+    {% else %}
+        <p>No questions available.</p>
+    {% endif %}
+</body>
+</html>

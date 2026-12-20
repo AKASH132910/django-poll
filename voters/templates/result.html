@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Polling App</title>
+</head>
+<body>
+    <h1> Welcome to Polling App</h1>
+    <p> This is our polling website</p>
+
+    {% if question %}
+     <h2>the question is: {{ question.question_text }}</h2>
+        <ul>
+        {% for choice in choices %}
+        the choices for this question are:
+        <li>{{ choice.choice_text }} — {{ choice.voters }} votes</li>
+        {% endfor %}
+        </ul>
+    
+    {% else %}
+        <p>No questions available.</p>
+    {% endif %}
+</body>
+</html>
