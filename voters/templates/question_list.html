@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Questions</h2>
+{% for q in questions %}
+  <p>{{ q.question_text }} (by {{ q.created_by.username|default:"unknown" }})</p>
+{% empty %}<p>No questions yet.</p>
+{% endfor %}
+{% endblock %}

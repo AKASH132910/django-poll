@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <title>Polls</title>
+  <link rel="stylesheet" href="{% static 'voters/index.css' %}">
+</head>
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      Hi, {{ user.first_name }} |
+       <form method="post" action="{% url 'voters:logout' %}" style="display:inline">
+        {% csrf_token %}<button>Logout</button>
+      </form>
+    {% else %}
+        <a href="{% url 'voters:login' %}">Login</a> |
+        <a href="{% url 'voters:signup' %}">Sign Up</a>
+        {% endif %}
+     </nav>
+  {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>
